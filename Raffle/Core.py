@@ -479,6 +479,7 @@ class Main(BaseModule):
 
             user_id = event.get_user_id()
             user_name = event.get_user_nickname() or "用户"
+            platform = event.get_platform()
 
             winner_acts = self._find_winner_activities(user_id)
             if not winner_acts:
@@ -514,7 +515,6 @@ class Main(BaseModule):
         async def handle_friend_add(event):
             user_id = event.get_user_id()
             user_name = event.get_user_nickname() or "用户"
-            platform = event.get_platform()
 
             winner_acts = self._find_winner_activities(user_id)
             if not winner_acts:
