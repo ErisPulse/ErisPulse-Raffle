@@ -321,7 +321,13 @@ class Main(BaseModule):
         claims.append(claim)
         self._save_claims(activity_id, claims)
 
-    def _find_winner_activities(self, user_id):
+    def _find_winner_activities(self, user_id, platform=None):
+        """查找用户中奖的活动。
+
+        :param user_id: 用户 ID
+        :param platform: 平台名；给定时仅匹配该平台的中奖记录，None 时不按平台过滤
+        :return: 中奖活动列表
+        """
         result = []
         for act in self._get_all_activities():
             if act.get("status") != "drawn":
@@ -330,9 +336,14 @@ class Main(BaseModule):
             if not dr or not dr.get("winners"):
                 continue
             for w in dr["winners"]:
-                if w.get("user_id") == user_id:
-                    result.append(act)
-                    break
+                if w.get("user_id") != user_id:
+                    continue
+                winner_platform = w.get("platform")
+                # 旧中奖记录无 platform 字段：保留可兑奖（兼容优先）
+                if platform is not None and winner_platform is not None and winner_platform != platform:
+                    continue
+                result.append(act)
+                break
         return result
 
     async def _execute_claim_flow(self, event, activity, user_id, user_name, platform):
@@ -481,7 +492,7 @@ class Main(BaseModule):
             user_name = event.get_user_nickname() or "用户"
             platform = event.get_platform()
 
-            winner_acts = self._find_winner_activities(user_id)
+            winner_acts = self._find_winner_activities(user_id, platform)
             if not winner_acts:
                 return
 
@@ -515,8 +526,9 @@ class Main(BaseModule):
         async def handle_friend_add(event):
             user_id = event.get_user_id()
             user_name = event.get_user_nickname() or "用户"
+            platform = event.get_platform()
 
-            winner_acts = self._find_winner_activities(user_id)
+            winner_acts = self._find_winner_activities(user_id, platform)
             if not winner_acts:
                 return
 

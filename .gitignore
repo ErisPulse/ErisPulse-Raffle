@@ -225,3 +225,6 @@ pyvenv.cfg
 
 # 但保留源中文文档
 !docs/zh-CN/
+
+# ErisPulse 运行时状态目录
+.erispulse/
