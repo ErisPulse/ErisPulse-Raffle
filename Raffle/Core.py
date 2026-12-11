@@ -145,7 +145,6 @@ class Main(BaseModule):
         status_map = {"open": "报名中", "closed": "已关闭", "drawn": "已开奖"}
         status_color = {"open": "#22c55e", "closed": "#f59e0b", "drawn": "#6366f1"}
         accent = "#6366f1"
-        accent_bg = "rgba(99, 102, 241, 0.05)"
         sec_color = "#666"
 
         joined_html = ""
@@ -480,7 +479,6 @@ class Main(BaseModule):
 
             user_id = event.get_user_id()
             user_name = event.get_user_nickname() or "用户"
-            platform = event.get_platform()
 
             winner_acts = self._find_winner_activities(user_id)
             if not winner_acts:
