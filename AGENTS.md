@@ -7,7 +7,7 @@
 - 2. 通用抽奖模块：群聊报名、开奖、广播通知；Dashboard 可视化管理视图为可选增强——Dashboard 缺席时静默降级，不阻塞加载、不崩溃框架
 - 3. 视图资产在 `Raffle/templates/`（view.html/js/css），随包分发（setuptools package-data）；加载时 `register_view`、卸载时 `unregister_view` 成对出现
 - 4. 回复格式按平台能力选择（Html/Markdown/Text 逐级回落）；回复模板存于配置 `reply_templates`，默认值合并只补缺键，不覆盖用户自定义
-- 5. 兼容优先：已发布的命令名、存储键（`raffle:settings` 等）与对外服务签名不得破坏；框架为软依赖，不声明 ErisPulse 硬依赖
+- 5. 兼容优先：已发布的命令名、存储键（`raffle:settings` 等）与对外服务签名不得破坏；框架为软依赖，不声明 ErisPulse 硬依赖；类属性须声明 `min_sdk_version`，地板按实际使用的 SDK API 推断
 
 ## 代码与测试
 - 6. 公共方法完整 docstring（:param/:return/:raises）与类型标注；注释只写客观事实，不写设计缘由与历史叙事
